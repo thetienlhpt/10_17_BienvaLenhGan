@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BÀI 17. BIẾN VÀ LỆNH GÁN - Trường THPT Long Hải - Phước Tỉnh</title>
+  <!-- Tải Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tải Font chữ: Inter (nội dung), Fira Code (code Python), Dancing Script (chữ nghệ thuật GV. Nguyễn Tiên) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fira+Code:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --green-deep: #14532d;
+      --green-primary: #166534;
+      --gold-deep: #b45309;
+      --gold-accent: #d97706;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fbfdf9;
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Kiểu chữ nghệ thuật cho GV. Nguyễn Tiên */
+    .artistic-name {
+      font-family: 'Dancing Script', cursive;
+      background: linear-gradient(135deg, #14532d 0%, #166534 45%, #b45309 80%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 1px rgba(180, 83, 9, 0.22));
+    }
+
+    .font-code {
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* Hình nền chìm nhẹ nhàng chủ đề Tin học / Lập trình / Toán học khác nhau */
+    .bg-cs-motifs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Khối lưu trữ biến --%3E%3Crect x='16' y='18' width='66' height='32' rx='8' stroke='%23166534' stroke-opacity='0.08' stroke-width='1.5'/%3E%3Ctext x='26' y='39' font-family='monospace' font-size='12' font-weight='bold' fill='%23166534' fill-opacity='0.11'%3Evar = x%3C/text%3E%3C!-- Ký hiệu lập trình </> --%3E%3Ctext x='152' y='44' font-family='monospace' font-size='18' font-weight='bold' fill='%23b45309' fill-opacity='0.11'%3E%3C/%3E%3C/text%3E%3C!-- Nút điều khiển & vòng lặp --%3E%3Ccircle cx='52' cy='118' r='22' stroke='%23b45309' stroke-opacity='0.09' stroke-width='1.5'/%3E%3Ccircle cx='52' cy='118' r='7' stroke='%23166534' stroke-opacity='0.1' stroke-width='1.5'/%3E%3C!-- Khối điều kiện thoi --%3E%3Cpolygon points='165,92 195,120 165,148 135,120' stroke='%23166534' stroke-opacity='0.08' stroke-width='1.5'/%3E%3Ctext x='154' y='124' font-family='monospace' font-size='11' fill='%23166534' fill-opacity='0.11'%3E//  %25%3C/text%3E%3C!-- Nút bấm & phép toán --%3E%3Crect x='24' y='182' width='76' height='28' rx='14' stroke='%23166534' stroke-opacity='0.08' stroke-width='1.5'/%3E%3Ccircle cx='39' cy='196' r='5' fill='%23b45309' fill-opacity='0.12'/%3E%3Ctext x='52' y='200' font-family='monospace' font-size='11' fill='%23166534' fill-opacity='0.11'%3E**  ///%3C/text%3E%3C!-- Mạch dữ liệu --%3E%3Cpath d='M132 192 H178 L194 176 H218' stroke='%23b45309' stroke-opacity='0.09' stroke-width='1.5'/%3E%3Ccircle cx='222' cy='176' r='4' fill='%23166534' fill-opacity='0.11'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Chữ chìm mờ "Nguyen Tien" nhỏ nghiêng chéo lặp lại trên toàn nền */
+    .watermark-nguyen-tien {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='220' height='140' viewBox='0 0 220 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg transform='rotate(-26 110 70)'%3E%3Ctext x='24' y='74' font-family='Inter, sans-serif' font-size='13' font-weight='600' letter-spacing='1.2' fill='%2314532d' fill-opacity='0.055'%3ENguyen Tien%3C/text%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    /* Phân số toán học chuẩn xác */
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-family: 'Times New Roman', Georgia, serif;
+      font-size: 1.12em;
+      line-height: 1.15;
+    }
+    .math-frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 5px 2px 5px;
+      text-align: center;
+    }
+    .math-frac .den {
+      padding: 2px 5px 0 5px;
+      text-align: center;
+    }
+    .math-expr {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-size: 1.12em;
+      font-style: italic;
+    }
+
+    /* Khối mã nguồn Python */
+    .py-code {
+      background-color: #1e293b;
+      color: #f8fafc;
+      border-left: 4px solid #d97706;
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Hiệu ứng xuất hiện thẻ câu hỏi */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .card-enter {
+      animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="selection:bg-amber-200 selection:text-green-950">
+  <!-- Lớp hình nền chìm chủ đề Tin học / Lập trình -->
+  <div class="bg-cs-motifs" aria-hidden="true"></div>
+  <!-- Lớp chữ chìm mờ "Nguyen Tien" nhỏ chéo nằm trên nền -->
+  <div class="watermark-nguyen-tien" aria-hidden="true"></div>
+
+  <div class="relative z-10 min-h-screen flex flex-col">
+    <!-- THANH ĐẦU TRANG: TRÁI "Tin học 12" | GIỮA "Trường THPT Long Hải - Phước Tỉnh" | PHẢI "GV. Nguyễn Tiên" -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-2 border-amber-500 shadow-sm">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5">
+        <div class="grid grid-cols-12 items-center gap-2">
+          <!-- Góc trái trên: Tin học 12 -->
+          <div class="col-span-4 sm:col-span-3 flex items-center justify-start">
+            <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 rounded-xl bg-green-900 text-amber-300 font-bold text-xs sm:text-sm border border-green-800 shadow-2xs">
+              <svg class="w-4 h-4 text-amber-400 hidden sm:inline shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+              <span>Tin học 12</span>
+            </span>
+          </div>
+
+          <!-- Giữa trên: Trường THPT Long Hải - Phước Tỉnh -->
+          <div class="col-span-12 sm:col-span-6 order-first sm:order-none text-center">
+            <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-green-900 leading-tight">
+              Trường THPT Long Hải - Phước Tỉnh
+            </p>
+            <h1 class="text-xs sm:text-base font-extrabold text-amber-700 leading-tight mt-0.5">
+              BÀI 17. BIẾN VÀ LỆNH GÁN
+            </h1>
+          </div>
+
+          <!-- Góc phải trên: GV. Nguyễn Tiên (kiểu chữ nghệ thuật) -->
+          <div class="col-span-8 sm:col-span-3 flex items-center justify-end">
+            <span class="artistic-name text-xl sm:text-2xl md:text-[26px] font-bold leading-none select-none">
+              GV. Nguyễn Tiên
+            </span>
+          </div>
+        </div>
+
+        <!-- Dòng trạng thái toàn giao diện: Số lượt làm bài + Thông tin học sinh + Nút âm thanh -->
+        <div class="mt-2 pt-2 border-t border-green-900/10 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 font-bold border border-amber-400">
+              <span>Số lượt làm bài:</span>
+              <strong id="globalAttemptDisplay" class="text-green-900">1</strong>
+            </span>
+            <span id="globalStudentBadge" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-green-50 text-green-900 font-semibold border border-green-200"></span>
+          </div>
+
+          <button
+            id="btnSoundToggle"
+            type="button"
+            onclick="toggleSound()"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white hover:bg-amber-50 text-green-950 border border-green-900/20 font-semibold text-xs transition cursor-pointer"
+          >
+            <span id="soundIcon">🔊</span>
+            <span id="soundText">Âm thanh: Bật</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8 flex flex-col justify-center">
+      <!-- MÀN HÌNH 1: NHẬP HỌ TÊN & LỚP + NÚT BẮT ĐẦU LÀM BÀI -->
+      <section id="startView" class="card-enter bg-white/95 backdrop-blur-xs rounded-3xl shadow-xl border-2 border-green-900/15 overflow-hidden">
+        <div class="h-2.5 bg-gradient-to-r from-green-900 via-amber-500 to-green-800"></div>
+        <div class="p-5 sm:p-8 md:p-10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-200">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-green-900 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+                Phiếu Học Tập Tin Học 10
+              </span>
+              <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-green-950">
+                BÀI 17. BIẾN VÀ LỆNH GÁN
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                15 câu trắc nghiệm nhiều phương án lựa chọn &amp; 3 câu trắc nghiệm đúng/sai
+              </p>
+            </div>
+
+            <div class="flex sm:flex-col items-center sm:items-end justify-between bg-amber-50 border border-amber-300 rounded-2xl px-4 py-2.5 shrink-0">
+              <span class="text-xs font-semibold text-amber-900">Số lượt làm bài</span>
+              <span id="startAttemptLabel" class="text-xl sm:text-2xl font-extrabold text-green-900">Lượt 1</span>
+            </div>
+          </div>
+
+          <div class="mt-6 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="sm:col-span-2">
+                <label for="inputStudentName" class="block text-sm font-bold text-green-950 mb-1.5">
+                  Họ và tên <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  id="inputStudentName"
+                  type="text"
+                  placeholder="Nhập họ và tên của bạn..."
+                  onkeydown="if (event.key === 'Enter') { event.preventDefault(); beginQuiz(); }"
+                  class="w-full px-4 py-3 rounded-xl border-2 border-green-900/20 bg-white focus:border-green-800 focus:ring-4 focus:ring-green-800/10 outline-none text-base font-medium transition"
+                />
+              </div>
+
+              <div>
+                <label for="inputStudentClass" class="block text-sm font-bold text-green-950 mb-1.5">
+                  Lớp <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  id="inputStudentClass"
+                  type="text"
+                  placeholder="Ví dụ: 10A1"
+                  onkeydown="if (event.key === 'Enter') { event.preventDefault(); beginQuiz(); }"
+                  class="w-full px-4 py-3 rounded-xl border-2 border-green-900/20 bg-white focus:border-amber-600 focus:ring-4 focus:ring-amber-500/15 outline-none text-base font-medium uppercase transition"
+                />
+              </div>
+            </div>
+
+            <div id="startValidationMsg" class="hidden px-4 py-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-sm font-semibold">
+              Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu làm bài.
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <span class="artistic-name text-2xl font-bold">GV. Nguyễn Tiên</span>
+              <button
+                id="btnBeginQuiz"
+                type="button"
+                onclick="beginQuiz()"
+                class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-green-900 via-green-800 to-green-900 hover:from-green-800 hover:to-amber-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-green-900/20 border-b-4 border-amber-500 active:translate-y-0.5 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>BẮT ĐẦU LÀM BÀI</span>
+                <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÀN HÌNH 2: LÀM BÀI TỪNG CÂU MỘT -->
+      <section id="quizView" class="hidden space-y-4">
+        <!-- Thanh thống kê Đã hoàn thành / Làm đúng / Làm sai + Số lượt làm bài -->
+        <div class="bg-white/95 backdrop-blur-xs rounded-2xl shadow-md border border-green-900/15 p-3.5 sm:p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100 text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="quizStudentTitle" class="font-bold text-green-950"></span>
+              <span id="quizAttemptPill" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 font-bold border border-amber-400">
+                Số lượt làm bài: 1
+              </span>
+            </div>
+            <div class="font-bold text-green-900">
+              Đã hoàn thành: <span id="completedCountText" class="text-amber-700 text-base">0</span> / <span id="totalQuestionsText">18</span>
+            </div>
+          </div>
+
+          <div class="mt-2.5 grid grid-cols-2 gap-2.5 sm:gap-4">
+            <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-300">
+              <span class="text-xs sm:text-sm font-bold text-emerald-900">✔ Làm đúng:</span>
+              <span id="correctCountText" class="text-base sm:text-lg font-extrabold text-emerald-700">0</span>
+            </div>
+            <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-300">
+              <span class="text-xs sm:text-sm font-bold text-rose-900">✘ Làm sai:</span>
+              <span id="wrongCountText" class="text-base sm:text-lg font-extrabold text-rose-600">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thẻ câu hỏi (pha màu nền khác nhau giữa các câu để đỡ đơn điệu) -->
+        <div id="questionBox" class="card-enter rounded-3xl shadow-xl border-2 border-green-900/15 p-5 sm:p-7 md:p-8 transition-colors duration-300">
+          <!-- Phần đầu thẻ: Phần thi + Số thứ tự câu + Chèn "GV. Nguyễn Tiên" xuyên suốt các câu hỏi -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-black/10">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="questionPartLabel" class="px-3 py-1 rounded-lg bg-green-900 text-amber-300 text-xs font-extrabold"></span>
+              <span id="questionIndexLabel" class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-950 text-xs sm:text-sm font-extrabold border border-amber-600/30"></span>
+            </div>
+            <span class="artistic-name text-lg sm:text-xl font-bold select-none">GV. Nguyễn Tiên</span>
+          </div>
+
+          <!-- Nội dung câu hỏi -->
+          <div id="questionBody" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5"></div>
+
+          <!-- Các lựa chọn đáp án -->
+          <div id="choicesArea" class="space-y-3"></div>
+
+          <!-- Phản hồi âm thanh/kết quả + Giải thích ngắn gọn khi chọn sai -->
+          <div id="feedbackBox" class="hidden mt-5 p-3.5 sm:p-4 rounded-2xl border-2 text-sm sm:text-base flex items-start gap-3">
+            <span id="feedbackSymbol" class="text-xl sm:text-2xl shrink-0 leading-none mt-0.5"></span>
+            <div id="feedbackMessage" class="flex-1 leading-relaxed"></div>
+          </div>
+
+          <!-- Nút CÂU TIẾP THEO (chỉ sáng lên và bấm được khi đã trả lời xong câu hiện tại) -->
+          <div class="mt-6 pt-4 border-t border-black/10 flex items-center justify-end">
+            <button
+              id="btnNextQuestion"
+              type="button"
+              disabled
+              onclick="goToNextQuestion()"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base uppercase tracking-wide transition-all flex items-center justify-center gap-2 bg-slate-300 text-slate-500 cursor-not-allowed opacity-65"
+            >
+              <span id="btnNextLabel">CÂU TIẾP THEO</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÀN HÌNH 3: TỔNG KẾT KẾT QUẢ -->
+      <section id="summaryView" class="hidden card-enter bg-white/95 backdrop-blur-xs rounded-3xl shadow-2xl border-2 border-amber-500 overflow-hidden">
+        <div class="h-3 bg-gradient-to-r from-green-900 via-amber-500 to-green-900"></div>
+        <div class="p-5 sm:p-8 md:p-10 text-center">
+          <div id="summaryBadgeIcon" class="w-20 h-20 mx-auto rounded-full bg-amber-100 border-4 border-amber-400 flex items-center justify-center text-4xl shadow-md mb-4">
+            🏆
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-green-950">
+            KẾT QUẢ BÀI LÀM
+          </h2>
+
+          <!-- Hiển thị Họ tên + Lớp + Số lượt làm bài để giáo viên theo dõi -->
+          <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-2.5 rounded-2xl bg-green-900 text-white shadow-md">
+            <span id="summaryNameText" class="font-bold text-sm sm:text-base"></span>
+            <span class="text-amber-400">•</span>
+            <span id="summaryClassText" class="font-bold text-sm sm:text-base text-amber-300"></span>
+            <span class="text-amber-400">•</span>
+            <span id="summaryAttemptText" class="px-2.5 py-0.5 rounded-full bg-amber-500 text-green-950 font-extrabold text-xs sm:text-sm"></span>
+          </div>
+
+          <!-- Lời chúc mừng hoặc động viên căn cứ vào số câu đạt được -->
+          <div id="summaryMessageCard" class="mt-5 max-w-2xl mx-auto p-4 sm:p-5 rounded-2xl border-2 text-sm sm:text-base font-semibold leading-relaxed"></div>
+
+          <!-- Thống kê số câu đã hoàn thành, đúng, sai, số câu đạt được -->
+          <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-xs font-bold text-slate-500 uppercase">Đã hoàn thành</p>
+              <p id="summaryCompleted" class="text-2xl font-extrabold text-slate-800 mt-1">18/18</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-300">
+              <p class="text-xs font-bold text-emerald-800 uppercase">Số câu đúng</p>
+              <p id="summaryCorrect" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-300">
+              <p class="text-xs font-bold text-rose-800 uppercase">Số câu sai</p>
+              <p id="summaryWrong" class="text-2xl font-extrabold text-rose-600 mt-1">0</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-400">
+              <p class="text-xs font-bold text-amber-900 uppercase">Số câu đạt được</p>
+              <p id="summaryAchieved" class="text-2xl font-extrabold text-amber-700 mt-1">0/18</p>
+            </div>
+          </div>
+
+          <!-- Duy nhất 1 nút LÀM LẠI BÀI -->
+          <div class="mt-7 flex justify-center">
+            <button
+              type="button"
+              onclick="restartQuiz()"
+              class="w-full sm:w-auto px-9 py-4 rounded-2xl bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 hover:from-amber-700 hover:to-amber-600 text-green-950 font-extrabold text-base sm:text-lg shadow-lg shadow-amber-500/30 border-b-4 border-green-900 active:translate-y-0.5 transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>LÀM LẠI BÀI</span>
+            </button>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+            <span>Trường THPT Long Hải - Phước Tỉnh</span>
+            <span class="artistic-name text-xl font-bold">GV. Nguyễn Tiên</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // >>> DÁN LINK WEB APP GOOGLE SHEET VÀO DÂY <<<
+    // Thay chuỗi rỗng '' bên dưới bằng đường dẫn Web App của bạn, ví dụ:
+    // const GOOGLE_SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbx.../exec';
+    // =========================================================================
+    const GOOGLE_SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxU9z33tmWP05UkNcmkdOC3u7dXkPcyvgk0ptEwyqqo8rnPTzE9J5kr5Cz0UV78ATpsXA/exec';
+    
+
+    /* =========================================================================
+       MẪU CODE GOOGLE APPS SCRIPT (5 CỘT: Thời gian vào làm bài, Họ tên, Lớp, Lượt làm bài, Số câu đúng)
+       Mở Google Sheet > Tiện ích mở rộng > Apps Script > Dán đoạn mã dưới đây rồi Triển khai (Web app - Anyone):
+
+       function doPost(e) {
+         var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+         if (sheet.getLastRow() === 0) {
+           sheet.appendRow(["Thời gian vào làm bài", "Họ tên", "Lớp", "Lượt làm bài", "Số câu đúng"]);
+         }
+         var data = JSON.parse(e.postData.contents);
+         sheet.appendRow([
+           data.startTime,
+           data.studentName,
+           data.studentClass,
+           data.attempt,
+           data.correctCount
+         ]);
+         return ContentService
+           .createTextOutput(JSON.stringify({ status: "success" }))
+           .setMimeType(ContentService.MimeType.JSON);
+       }
+       ========================================================================= */
+
+    // =========================================================================
+    // NỘI DUNG GỐC ĐỀ BÀI: BÀI 17. BIẾN VÀ LỆNH GÁN (GIỮ NGUYÊN 100% NỘI DUNG)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (15 câu)
+      {
+        id: 'q1',
+        part: 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',
+        type: 'mcq',
+        prompt: `Trong Python, phát biểu nào sau đây ĐÚNG về biến?`,
+        explanation: `Giá trị của biến có thể thay đổi trong quá trình thực thi chương trình; Python phân biệt chữ hoa và chữ thường và không đặt tên biến trùng từ khóa.`,
+        options: [
+          { key: 'A', text: `Biến không thể thay đổi giá trị khi chương trình đang chạy.`, correct: false },
+          { key: 'B', text: `Tên biến không phân biệt chữ hoa và chữ thường.`, correct: false },
+          { key: 'C', text: `Giá trị của biến có thể thay đổi trong quá trình thực thi chương trình.`, correct: true },
+          { key: 'D', text: `Có thể đặt tên biến trùng với từ khóa dành riêng.`, correct: false }
+        ]
+      },
+      {
+        id: 'q2',
+        part: 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',
+        type: 'mcq',
+        prompt: `Đâu là quy tắc đúng khi đặt tên biến cho Python?`,
+        explanation: `Tên biến có thể bắt đầu bằng chữ cái hoặc dấu gạch dưới “_”, không bắt đầu bằng chữ số, không chứa kí tự đặc biệt và không trùng keyword.`,
+        options: [
+          { key: 'A', text: `Tên biến có thể bắt đầu bằng dấu gạch dưới “_”`, correct: true },
+          { key: 'B', text: `Có thể sử dụng keyword làm tên biến`, correct: false },
+          { key: 'C', text: `Tên biến có thể bắt đầu bằng một chữ số`, correct: false },
+          { key: 'D', text: `Tên biến có thể có các kí hiệu @, #, %, &,…`, correct: false }
+        ]
+      },
+      {
+        id: 'q3',
+        part: 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',
+        type: 'mcq',
+        prompt: `Trong ngôn ngữ Python, tên nào sau đây đặt sai theo quy tắc?`,
+        explanation: `Tên 10tinhoc đặt sai vì bắt đầu bằng chữ số.`,
+        options: [
+          { key: 'A', text: `tinhoc10.`, correct: false },
+          { key: 'B', text: `tin_hoc.`, correct: false },
+          { key: 'C', text: `_10.`, correct: false },
+          { key: 'D', text: `10tinhoc.`, correct: true }
+        ]
+      },
+      {
+        id: 'q4',
+        part: 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',
+        type: 'mcq',
+        prompt: `Tên biến nào dưới đây là hợp lệ trong Python?`,
+        explanation: `_name hợp lệ vì bắt đầu bằng dấu gạch dưới; các phương án khác vi phạm do bắt đầu bằng chữ số, có dấu cách hoặc kí tự &`,
+        options: [
+          { key: 'A', text: `123abc`, correct: false },
+          { key: 'B', text: `_name`, correct: true },
+          { key: 'C', text: `My country`, correct: false },
+          { key: 'D', text: `m123&amp;b`, correct: false }
+        ]
+      },
+      {
+        id: 'q5',
+        part: 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',
+        type: 'mcq',
+        prompt: `Trường hợp nào sau đây không phải lệnh gán trong python?`,
+        explanation: `Vế trái của lệnh gán phải là tên biến, không thể là biểu thức a + b.`,
+        options: [
+          { key: 'A', text: `cd = 50.`, correct: false },
+          { key: 'B', text: `a = a * 2.`, correct: false },
+          { key: 'C', text: `a = 10.`, correct: false },
+          { key: 'D', text: `a + b = 100.`, correct: true }
+        ]
+      },
+      {
+        id: 'q6',
+        part: 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',
+        type: 'mcq',
+        prompt: `Tại sao trong Python, đoạn lệnh sau lại gây ra lỗi NameError?
+<pre class="py-code mt-2.5">tong = diem_toan + diem_van
+diem_toan = 8
+diem_van = 9</pre>`,
+        explanation: `Đoạn lệnh dùng hai biến diem_toan và diem_van trước khi gán giá trị khởi tạo cho chúng.`,
+        options: [
+          { key: 'A', text: `Vì tên biến có chứa dấu gạch dưới ( _ ) nên đã vi phạm qui tắc đặt tên cho tên biến trong Python.`, correct: false },
+          { key: 'B', text: `Vì dùng hai biến diem_toan và diem_van trước khi gán giá trị khởi tạo cho chúng.`, correct: true },
+          { key: 'C', text: `Vì biến tong chưa được khai báo kiểu dữ liệu số nguyên.`, correct: false },
+          { key: 'D', text: `Vì phép cộng hai biến không viết trong dấu ngoặc đơn.`, correct: false }
+        ]
+      },
+      {
+        id: 'q7',
+        part: 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',
+        type: 'mcq',
+        prompt: `Cho đoạn chương trình sau:
+<pre class="py-code my-2.5">m = 10
+n = m // 3
+p = m % 3</pre>
+Giá trị của các biến n và p lần lượt là:`,
+        explanation: `10 // 3 bằng 3 (chia lấy phần nguyên) và 10 % 3 bằng 1 (chia lấy phần dư).`,
+        options: [
+          { key: 'A', text: `n = 3, p = 3`, correct: false },
+          { key: 'B', text: `n = 1, p = 3`, correct: false },
+          { key: 'C', text: `n = 3, p = 1`, correct: true },
+          { key: 'D', text: `n = 3.33, p = 1`, correct: false }
+        ]
+      },
+      {
+        id: 'q8',
+        part: 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',
+        type: 'mcq',
+        prompt: `Biểu thức 10 - 5 ** 2 + 8 // 3 + 2 có giá trị bằng bao nhiêu?`,
+        explanation: `5 ** 2 = 25; 8 // 3 = 2; sau đó 10 - 25 + 2 + 2 = -11.`,
+        options: [
+          { key: 'A', text: `-9`, correct: false },
+          { key: 'B', text: `29`, correct: false },
+          { key: 'C', text: `-11`, correct: true },
+          { key: 'D', text: `-10`, correct: false }
+        ]
+      },
+      {
+        id: 'q9',
+        part: 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',
+        type: 'mcq',
+        prompt: `Chuyển biểu thức sau sang python <span class="math-frac"><span class="num">2<i>x</i> + 1</span><span class="den"><i>x</i> + 2</span></span>`,
+        explanation: `Cần dùng ngoặc đơn cho cả tử số (2*x+1) và mẫu số (x+2) cùng toán tử nhân *.`,
+        options: [
+          { key: 'A', text: `2*x+1/x+2.`, correct: false },
+          { key: 'B', text: `(2*x+1)/(x+2).`, correct: true },
+          { key: 'C', text: `2*x+1/(x+2).`, correct: false },
+          { key: 'D', text: `(2*x+1)/x+2.`, correct: false }
+        ]
+      },
+      {
+        id: 'q10',
+        part: 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',
+        type: 'mcq',
+        prompt: `Biểu thức a/((a+1)*(x-1)) khi chuyển sang dạng toán học có dạng:`,
+        explanation: `Cả (a+1) và (x-1) đều nằm trong mẫu số của phân số có tử số là a.`,
+        options: [
+          {
+            key: 'A',
+            text: `<span class="inline-flex items-center"><span class="math-frac"><span class="num"><i>a</i></span><span class="den"><i>a</i> + 1</span></span><span>* (<i>x</i> - 1)</span></span>`,
+            correct: false
+          },
+          {
+            key: 'B',
+            text: `<span class="inline-flex items-center"><span class="math-frac"><span class="num"><i>a</i></span><span class="den"><i>a</i> + 1</span></span><span>(<i>x</i> - 1)</span></span>`,
+            correct: false
+          },
+          {
+            key: 'C',
+            text: `<span class="inline-flex items-center"><span class="math-frac"><span class="num"><i>a</i></span><span class="den">(<i>a</i> + 1)*(<i>x</i> - 1)</span></span></span>`,
+            correct: true
+          },
+          {
+            key: 'D',
+            text: `<span class="inline-flex items-center"><span class="math-frac"><span class="num"><i>a</i></span><span class="den"><i>x</i> - 1</span></span><span>(<i>a</i> + 1)</span></span>`,
+            correct: false
+          }
+        ]
+      },
+      {
+        id: 'q11',
+        part: 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',
+        type: 'mcq',
+        prompt: `Câu lệnh sau cho kết quả nào? &nbsp;&nbsp; "10" + "0" * 5`,
+        explanation: `"0" * 5 tạo xâu "00000", nối với "10" được xâu "1000000".`,
+        options: [
+          { key: 'A', text: `Chương trình báo lỗi`, correct: false },
+          { key: 'B', text: `"1000000"`, correct: true },
+          { key: 'C', text: `"10010010010010"`, correct: false },
+          { key: 'D', text: `10 + "000000"`, correct: false }
+        ]
+      },
+      {
+        id: 'q12',
+        part: 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',
+        type: 'mcq',
+        prompt: `Xét đoạn lệnh sau trong Python:
+<pre class="py-code my-2.5">x = 10
+y = 20
+x, y = y + 5, x + y</pre>
+Sau khi thực hiện xong đoạn lệnh trên, giá trị của x và y lần lượt là bao nhiêu?`,
+        explanation: `Vế phải tính trước với giá trị cũ x = 10, y = 20: x = 20 + 5 = 25 và y = 10 + 20 = 30.`,
+        options: [
+          { key: 'A', text: `x = 25, y = 45`, correct: false },
+          { key: 'B', text: `x = 25, y = 30`, correct: true },
+          { key: 'C', text: `x = 20, y = 30`, correct: false },
+          { key: 'D', text: `x = 15, y = 35`, correct: false }
+        ]
+      },
+      {
+        id: 'q13',
+        part: 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',
+        type: 'mcq',
+        prompt: `Cho hai biến x = "15" và y = 4. Biểu thức nào sau đây không gây ra lỗi khi thực hiện gán z = ...?`,
+        explanation: `Phép nhân xâu "15" * 4 hợp lệ và cho kết quả "15151515"; các phép +, -, / giữa xâu và số nguyên gây lỗi TypeError.`,
+        options: [
+          { key: 'A', text: `z = x + y`, correct: false },
+          { key: 'B', text: `z = x – y`, correct: false },
+          { key: 'C', text: `z = x * y`, correct: true },
+          { key: 'D', text: `z = x / y`, correct: false }
+        ]
+      },
+      {
+        id: 'q14',
+        part: 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',
+        type: 'mcq',
+        prompt: `Xét đoạn lệnh gán sau:
+<pre class="py-code my-2.5">a = "10"
+b = "20"
+c = a + b * 2</pre>
+Giá trị của biến c sau khi thực hiện đoạn lệnh trên là gì?`,
+        explanation: `b * 2 bằng "2020", cộng (nối) với "10" được "102020".`,
+        options: [
+          { key: 'A', text: `Báo lỗi`, correct: false },
+          { key: 'B', text: `"102020"`, correct: true },
+          { key: 'C', text: `50`, correct: false },
+          { key: 'D', text: `"1040"`, correct: false }
+        ]
+      },
+      {
+        id: 'q15',
+        part: 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',
+        type: 'mcq',
+        prompt: `Cho R là bán kính và pi = 3,14. Câu lệnh Python nào tính đúng diện tích hình tròn theo công thức <span class="math-expr">S = pi x R<sup>2</sup></span>?`,
+        explanation: `Trong Python, lũy thừa viết là **, phép nhân viết là *, và dùng tên biến pi đã cho: S = pi * R**2.`,
+        options: [
+          { key: 'A', text: `S = pi x R x R`, correct: false },
+          { key: 'B', text: `S = 3,14 * R**2`, correct: false },
+          { key: 'C', text: `S = 3,14 * R * R.`, correct: false },
+          { key: 'D', text: `S = pi * R**2.`, correct: true }
+        ]
+      },
+
+      // PHẦN II. Câu trắc nghiệm đúng/sai (3 câu, đầy đủ các ý a, b, c, d)
+      {
+        id: 'q16',
+        part: 'PHẦN II. Câu trắc nghiệm đúng/sai',
+        type: 'tf',
+        prompt: `Khi tìm hiểu về biến và lệnh gán trong Python, các phát biểu sau đây đúng hay sai?`,
+        items: [
+          {
+            label: 'a)',
+            text: `Biến là tên của một vùng nhớ dùng để lưu trữ giá trị và giá trị này có thể thay đổi khi thực hiện chương trình.`,
+            answer: true,
+            explain: `Đúng: biến lưu giá trị trong vùng nhớ và có thể thay đổi khi chạy chương trình.`
+          },
+          {
+            label: 'b)',
+            text: `Trong Python, người lập trình bắt buộc phải khai báo trước kiểu dữ liệu của biến trước khi gán giá trị.`,
+            answer: false,
+            explain: `Sai: Python không yêu cầu khai báo kiểu dữ liệu trước khi gán.`
+          },
+          {
+            label: 'c)',
+            text: `Cú pháp lệnh gán trong Python có dạng &lt;biểu thức&gt; = &lt;tên biến&gt;.`,
+            answer: false,
+            explain: `Sai: cú pháp lệnh gán trong Python có dạng &lt;tên biến&gt; = &lt;biểu thức&gt;.`
+          },
+          {
+            label: 'd)',
+            text: `Có thể gán cùng một giá trị cho nhiều biến trên một dòng lệnh, ví dụ a = b = c = 0.`,
+            answer: true,
+            explain: `Đúng: có thể gán cùng giá trị cho nhiều biến trên cùng một dòng.`
+          }
+        ]
+      },
+      {
+        id: 'q17',
+        part: 'PHẦN II. Câu trắc nghiệm đúng/sai',
+        type: 'tf',
+        prompt: `Một học sinh viết các lệnh sau để tính diện tích hình thang có đáy lớn a, đáy nhỏ b, chiều cao h:
+<pre class="py-code my-2.5">a = 10
+b = 6
+h = 4
+S = a + b * h / 2</pre>
+Nhận định về đoạn lệnh trên:`,
+        items: [
+          {
+            label: 'a)',
+            text: `Phép chia / cho kết quả số nguyên làm sai lệch diện tích.`,
+            answer: false,
+            explain: `Sai: phép chia / trong Python cho kết quả kiểu số thực.`
+          },
+          {
+            label: 'b)',
+            text: `Tên biến S viết hoa nên Python báo lỗi cú pháp.`,
+            answer: false,
+            explain: `Sai: tên biến S viết hoa hoàn toàn hợp lệ trong Python.`
+          },
+          {
+            label: 'c)',
+            text: `Thiếu dấu ngoặc đơn (a + b) khiến Python thực hiện b * h / 2 trước rồi mới cộng a.`,
+            answer: true,
+            explain: `Đúng: do thứ tự ưu tiên nên b * h / 2 được thực hiện trước rồi mới cộng với a.`
+          },
+          {
+            label: 'd)',
+            text: `Không thể viết nhiều phép toán trong cùng một lệnh gán.`,
+            answer: false,
+            explain: `Sai: vế phải lệnh gán có thể viết biểu thức gồm nhiều phép toán.`
+          }
+        ]
+      },
+      {
+        id: 'q18',
+        part: 'PHẦN II. Câu trắc nghiệm đúng/sai',
+        type: 'tf',
+        prompt: `Xét đoạn lệnh thực hiện gán đồng thời trong Python:
+<pre class="py-code my-2.5">a = 8
+b = 3
+a, b = b, a + b</pre>`,
+        items: [
+          {
+            label: 'a)',
+            text: `Lệnh a, b = b, a + b bị lỗi cú pháp do viết nhiều biến ở vế trái.`,
+            answer: false,
+            explain: `Sai: đây là cú pháp gán đồng thời hợp lệ trong Python.`
+          },
+          {
+            label: 'b)',
+            text: `Toàn bộ biểu thức ở vế phải được tính toán dựa trên giá trị cũ của a và b trước khi gán.`,
+            answer: true,
+            explain: `Đúng: các biểu thức vế phải được tính dựa trên giá trị cũ trước khi gán.`
+          },
+          {
+            label: 'c)',
+            text: `Sau khi thực hiện đoạn lệnh, giá trị của biến a là 3.`,
+            answer: true,
+            explain: `Đúng: a nhận giá trị b cũ là 3.`
+          },
+          {
+            label: 'd)',
+            text: `Sau khi thực hiện đoạn lệnh, giá trị của biến b là 6.`,
+            answer: false,
+            explain: `Sai: b nhận giá trị 8 + 3 = 11.`
+          }
+        ]
+      }
+    ];
+
+    // Bảng màu nền nhẹ pha màu khác nhau cho từng câu hỏi
+    const QUESTION_BACKGROUNDS = [
+      'bg-gradient-to-br from-white via-emerald-50/85 to-teal-50/75',
+      'bg-gradient-to-br from-white via-amber-50/90 to-yellow-50/75',
+      'bg-gradient-to-br from-white via-lime-50/80 to-green-50/75',
+      'bg-gradient-to-br from-white via-orange-50/75 to-amber-50/80',
+      'bg-gradient-to-br from-white via-cyan-50/65 to-emerald-50/75'
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI LÀM BÀI (KHỞI TẠO LẠI TỪ 1 KHI MỞ LẠI ỨNG DỤNG)
+    // =========================================================================
+    let attemptNumber = 1;
+    let studentName = '';
+    let studentClass = '';
+    let startTimestamp = '';
+    let soundOn = true;
+
+    let currentQuestions = [];
+    let currentIdx = 0;
+    let completedCount = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let answeredCurrent = false;
+    let currentTfAnswers = {};
+
+    let audioContext = null;
+
+    function ensureAudioContext() {
+      try {
+        if (!audioContext) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioContext = new Ctx();
+        }
+        if (audioContext && audioContext.state === 'suspended') {
+          audioContext.resume().catch(() => {});
+        }
+      } catch (e) {
+        audioContext = null;
+      }
+      return audioContext;
+    }
+
+    function playFeedbackSound(kind) {
+      if (!soundOn) return;
+      try {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (kind === 'correct') {
+          const tones = [523.25, 659.25, 783.99, 1046.5];
+          tones.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.075);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.075);
+            gain.gain.exponentialRampToValueAtTime(0.32, now + idx * 0.075 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.32);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.075);
+            osc.stop(now + idx * 0.075 + 0.34);
+          });
+        } else if (kind === 'wrong') {
+          const freqs = [235, 170];
+          freqs.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.15);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.28, now + idx * 0.15 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.15 + 0.24);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.15);
+            osc.stop(now + idx * 0.15 + 0.25);
+          });
+        } else if (kind === 'complete') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+            gain.gain.setValueAtTime(0.3, now + idx * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.12);
+            osc.stop(now + idx * 0.12 + 0.46);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundIcon').textContent = soundOn ? '🔊' : '🔇';
+      document.getElementById('soundText').textContent = soundOn ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+      if (soundOn) playFeedbackSound('correct');
+    }
+
+    function formatNowVN(dateObj) {
+      const p = (n) => String(n).padStart(2, '0');
+      return `${p(dateObj.getDate())}/${p(dateObj.getMonth() + 1)}/${dateObj.getFullYear()} ${p(dateObj.getHours())}:${p(dateObj.getMinutes())}:${p(dateObj.getSeconds())}`;
+    }
+
+    function refreshAttemptUI() {
+      document.getElementById('globalAttemptDisplay').textContent = attemptNumber;
+      document.getElementById('startAttemptLabel').textContent = `Lượt ${attemptNumber}`;
+      document.getElementById('quizAttemptPill').textContent = `Số lượt làm bài: ${attemptNumber}`;
+      document.getElementById('summaryAttemptText').textContent = `Số lượt làm bài: ${attemptNumber}`;
+    }
+
+    function shuffleList(arr) {
+      const clone = [...arr];
+      for (let i = clone.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [clone[i], clone[j]] = [clone[j], clone[i]];
+      }
+      return clone;
+    }
+
+    function buildQuestionSet(shuffleEnabled) {
+      const rawCopy = JSON.parse(JSON.stringify(QUESTION_BANK));
+      const tfLabels = ['a)', 'b)', 'c)', 'd)'];
+
+      // Luôn đảo thứ tự 4 ý a), b), c), d) của các câu Đúng/Sai và gán lại nhãn theo thứ tự mới
+      const normalizedQuestions = rawCopy.map((q) => {
+        if (q.type !== 'tf') return q;
+        const shuffledItems = shuffleList(q.items).map((item, idx) => ({
+          ...item,
+          label: tfLabels[idx] || item.label
+        }));
+        return { ...q, items: shuffledItems };
+      });
+
+      if (!shuffleEnabled) return normalizedQuestions;
+
+      const mcqPart = shuffleList(normalizedQuestions.filter((q) => q.type === 'mcq')).map((q) => {
+        const keys = ['A', 'B', 'C', 'D'];
+        const shuffledOptions = shuffleList(q.options).map((opt, i) => ({
+          ...opt,
+          key: keys[i]
+        }));
+        return { ...q, options: shuffledOptions };
+      });
+
+      const tfPart = shuffleList(normalizedQuestions.filter((q) => q.type === 'tf'));
+      return [...mcqPart, ...tfPart];
+    }
+
+    function refreshCounters() {
+      document.getElementById('completedCountText').textContent = completedCount;
+      document.getElementById('totalQuestionsText').textContent = currentQuestions.length;
+      document.getElementById('correctCountText').textContent = correctCount;
+      document.getElementById('wrongCountText').textContent = wrongCount;
+    }
+
+    function setNextButtonState(active) {
+      const btn = document.getElementById('btnNextQuestion');
+      const label = document.getElementById('btnNextLabel');
+      const isLast = currentIdx === currentQuestions.length - 1;
+      label.textContent = isLast ? 'HOÀN THÀNH' : 'CÂU TIẾP THEO';
+
+      if (active) {
+        btn.disabled = false;
+        btn.className = 'w-full sm:w-auto px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base uppercase tracking-wide transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:from-amber-600 hover:to-yellow-600 text-green-950 shadow-lg shadow-amber-500/35 border-b-4 border-green-900 cursor-pointer opacity-100';
+      } else {
+        btn.disabled = true;
+        btn.className = 'w-full sm:w-auto px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base uppercase tracking-wide transition-all flex items-center justify-center gap-2 bg-slate-300 text-slate-500 cursor-not-allowed opacity-65';
+      }
+    }
+
+    function beginQuiz() {
+      const nameInput = document.getElementById('inputStudentName').value.trim();
+      const classInput = document.getElementById('inputStudentClass').value.trim().toUpperCase();
+      const msg = document.getElementById('startValidationMsg');
+
+      if (!nameInput || !classInput) {
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      msg.classList.add('hidden');
+      ensureAudioContext();
+
+      studentName = nameInput;
+      studentClass = classInput;
+      startTimestamp = formatNowVN(new Date());
+
+      currentQuestions = buildQuestionSet(attemptNumber > 1);
+      currentIdx = 0;
+      completedCount = 0;
+      correctCount = 0;
+      wrongCount = 0;
+
+      const studentBadge = document.getElementById('globalStudentBadge');
+      studentBadge.textContent = `${studentName} • Lớp ${studentClass}`;
+      studentBadge.classList.remove('hidden');
+
+      document.getElementById('quizStudentTitle').textContent = `Học sinh: ${studentName} — Lớp ${studentClass}`;
+      refreshAttemptUI();
+      refreshCounters();
+
+      document.getElementById('startView').classList.add('hidden');
+      document.getElementById('summaryView').classList.add('hidden');
+      document.getElementById('quizView').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    function restartQuiz() {
+      attemptNumber += 1;
+      startTimestamp = formatNowVN(new Date());
+      refreshAttemptUI();
+
+      currentQuestions = buildQuestionSet(true);
+      currentIdx = 0;
+      completedCount = 0;
+      correctCount = 0;
+      wrongCount = 0;
+
+      refreshCounters();
+      document.getElementById('summaryView').classList.add('hidden');
+      document.getElementById('quizView').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = currentQuestions[currentIdx];
+      answeredCurrent = false;
+      currentTfAnswers = {};
+
+      const box = document.getElementById('questionBox');
+      const bgClass = QUESTION_BACKGROUNDS[currentIdx % QUESTION_BACKGROUNDS.length];
+      box.className = `card-enter rounded-3xl shadow-xl border-2 border-green-900/15 p-5 sm:p-7 md:p-8 transition-colors duration-300 ${bgClass}`;
+
+      document.getElementById('questionPartLabel').textContent = q.part;
+      document.getElementById('questionIndexLabel').textContent = `Câu ${currentIdx + 1} / ${currentQuestions.length}`;
+      document.getElementById('questionBody').innerHTML = `<span class="text-green-900 font-extrabold mr-1">Câu ${currentIdx + 1}.</span> ${q.prompt}`;
+
+      document.getElementById('feedbackBox').classList.add('hidden');
+      setNextButtonState(false);
+
+      const choicesArea = document.getElementById('choicesArea');
+      choicesArea.innerHTML = '';
+
+      if (q.type === 'mcq') {
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = `mcq-opt-${i}`;
+          btn.onclick = () => handleMcqAnswer(i);
+          btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl bg-white/95 hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-500 transition-all flex items-center gap-3.5 cursor-pointer group';
+          btn.innerHTML = `
+            <span id="mcq-key-${i}" class="w-9 h-9 rounded-xl bg-green-900/10 group-hover:bg-green-900 group-hover:text-amber-300 text-green-950 font-extrabold text-sm sm:text-base flex items-center justify-center shrink-0 transition-colors">
+              ${opt.key}
+            </span>
+            <span class="text-sm sm:text-base font-medium text-slate-800 leading-snug flex-1">${opt.text}</span>
+          `;
+          choicesArea.appendChild(btn);
+        });
+      } else if (q.type === 'tf') {
+        q.items.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.id = `tf-item-${idx}`;
+          row.className = 'p-3.5 sm:p-4 rounded-2xl bg-white/95 border-2 border-slate-200 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          row.innerHTML = `
+            <div class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed flex-1">
+              <strong class="text-green-900 mr-1">${item.label}</strong> ${item.text}
+              <div id="tf-note-${idx}" class="hidden mt-1.5 text-xs sm:text-sm font-semibold text-rose-700 bg-rose-50 px-2.5 py-1.5 rounded-lg border border-rose-200"></div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+              <button
+                id="tf-${idx}-T"
+                type="button"
+                onclick="handleTfAnswer(${idx}, true)"
+                class="px-4 py-2 rounded-xl border-2 border-slate-300 bg-white hover:border-green-800 font-bold text-xs sm:text-sm text-slate-700 transition cursor-pointer"
+              >
+                Đúng
+              </button>
+              <button
+                id="tf-${idx}-F"
+                type="button"
+                onclick="handleTfAnswer(${idx}, false)"
+                class="px-4 py-2 rounded-xl border-2 border-slate-300 bg-white hover:border-amber-600 font-bold text-xs sm:text-sm text-slate-700 transition cursor-pointer"
+              >
+                Sai
+              </button>
+            </div>
+          `;
+          choicesArea.appendChild(row);
+        });
+      }
+    }
+
+    function handleMcqAnswer(selectedIndex) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = currentQuestions[currentIdx];
+      const chosen = q.options[selectedIndex];
+      const isCorrect = chosen.correct;
+
+      q.options.forEach((opt, i) => {
+        const btn = document.getElementById(`mcq-opt-${i}`);
+        const keyBadge = document.getElementById(`mcq-key-${i}`);
+        btn.disabled = true;
+        btn.classList.remove('cursor-pointer', 'hover:bg-amber-50', 'hover:border-amber-500');
+
+        if (opt.correct) {
+          btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-600 transition-all flex items-center gap-3.5';
+          keyBadge.className = 'w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold text-sm sm:text-base flex items-center justify-center shrink-0';
+        } else if (i === selectedIndex && !isCorrect) {
+          btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl bg-rose-50 border-2 border-rose-500 transition-all flex items-center gap-3.5';
+          keyBadge.className = 'w-9 h-9 rounded-xl bg-rose-600 text-white font-extrabold text-sm sm:text-base flex items-center justify-center shrink-0';
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      const fbBox = document.getElementById('feedbackBox');
+      const fbSym = document.getElementById('feedbackSymbol');
+      const fbMsg = document.getElementById('feedbackMessage');
+      fbBox.classList.remove('hidden');
+
+      completedCount += 1;
+      if (isCorrect) {
+        correctCount += 1;
+        playFeedbackSound('correct');
+        fbBox.className = 'mt-5 p-3.5 sm:p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-950 text-sm sm:text-base flex items-start gap-3';
+        fbSym.textContent = '✔';
+        fbMsg.innerHTML = `<span class="font-extrabold text-emerald-800">Đúng rồi!</span>`;
+      } else {
+        wrongCount += 1;
+        playFeedbackSound('wrong');
+        fbBox.className = 'mt-5 p-3.5 sm:p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 text-rose-950 text-sm sm:text-base flex items-start gap-3';
+        fbSym.textContent = '✘';
+        fbMsg.innerHTML = `
+          <div class="font-extrabold text-rose-800">Chưa đúng!</div>
+          <div class="mt-1 text-xs sm:text-sm text-slate-800 bg-white/85 p-2.5 rounded-xl border border-rose-200">${q.explanation}</div>
+        `;
+      }
+
+      refreshCounters();
+      setNextButtonState(true);
+    }
+
+    function handleTfAnswer(itemIdx, choiceVal) {
+      if (answeredCurrent) return;
+      currentTfAnswers[itemIdx] = choiceVal;
+
+      const btnTrue = document.getElementById(`tf-${itemIdx}-T`);
+      const btnFalse = document.getElementById(`tf-${itemIdx}-F`);
+
+      if (choiceVal === true) {
+        btnTrue.className = 'px-4 py-2 rounded-xl border-2 border-green-900 bg-green-900 text-amber-300 font-extrabold text-xs sm:text-sm transition cursor-pointer';
+        btnFalse.className = 'px-4 py-2 rounded-xl border-2 border-slate-300 bg-white hover:border-amber-600 font-bold text-xs sm:text-sm text-slate-700 transition cursor-pointer';
+      } else {
+        btnFalse.className = 'px-4 py-2 rounded-xl border-2 border-amber-600 bg-amber-600 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer';
+        btnTrue.className = 'px-4 py-2 rounded-xl border-2 border-slate-300 bg-white hover:border-green-800 font-bold text-xs sm:text-sm text-slate-700 transition cursor-pointer';
+      }
+
+      const q = currentQuestions[currentIdx];
+      if (Object.keys(currentTfAnswers).length === q.items.length) {
+        finishTfQuestion();
+      }
+    }
+
+    function finishTfQuestion() {
+      answeredCurrent = true;
+      const q = currentQuestions[currentIdx];
+      let rightParts = 0;
+
+      q.items.forEach((item, idx) => {
+        const picked = currentTfAnswers[idx];
+        const isItemRight = picked === item.answer;
+        if (isItemRight) rightParts += 1;
+
+        const row = document.getElementById(`tf-item-${idx}`);
+        const btnTrue = document.getElementById(`tf-${idx}-T`);
+        const btnFalse = document.getElementById(`tf-${idx}-F`);
+        const note = document.getElementById(`tf-note-${idx}`);
+
+        btnTrue.disabled = true;
+        btnFalse.disabled = true;
+        btnTrue.classList.remove('cursor-pointer');
+        btnFalse.classList.remove('cursor-pointer');
+
+        if (isItemRight) {
+          row.className = 'p-3.5 sm:p-4 rounded-2xl bg-emerald-50/90 border-2 border-emerald-500 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        } else {
+          row.className = 'p-3.5 sm:p-4 rounded-2xl bg-rose-50/90 border-2 border-rose-400 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          note.classList.remove('hidden');
+          note.textContent = item.explain;
+        }
+      });
+
+      const fbBox = document.getElementById('feedbackBox');
+      const fbSym = document.getElementById('feedbackSymbol');
+      const fbMsg = document.getElementById('feedbackMessage');
+      fbBox.classList.remove('hidden');
+
+      completedCount += 1;
+      if (rightParts === q.items.length) {
+        correctCount += 1;
+        playFeedbackSound('correct');
+        fbBox.className = 'mt-5 p-3.5 sm:p-4 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-950 text-sm sm:text-base flex items-start gap-3';
+        fbSym.textContent = '✔';
+        fbMsg.innerHTML = `<span class="font-extrabold text-emerald-800">Chính xác cả 4 ý!</span>`;
+      } else {
+        wrongCount += 1;
+        playFeedbackSound('wrong');
+        fbBox.className = 'mt-5 p-3.5 sm:p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 text-rose-950 text-sm sm:text-base flex items-start gap-3';
+        fbSym.textContent = '✘';
+        fbMsg.innerHTML = `<span class="font-extrabold text-rose-800">Đúng ${rightParts}/${q.items.length} ý. Hãy xem giải thích ở các ý chưa đúng phía trên.</span>`;
+      }
+
+      refreshCounters();
+      setNextButtonState(true);
+    }
+
+    function goToNextQuestion() {
+      if (!answeredCurrent) return;
+      if (currentIdx < currentQuestions.length - 1) {
+        currentIdx += 1;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      playFeedbackSound('complete');
+      const total = currentQuestions.length;
+
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('summaryView').classList.remove('hidden');
+
+      document.getElementById('summaryNameText').textContent = `Họ tên: ${studentName}`;
+      document.getElementById('summaryClassText').textContent = `Lớp: ${studentClass}`;
+      document.getElementById('summaryAttemptText').textContent = `Số lượt làm bài: ${attemptNumber}`;
+
+      document.getElementById('summaryCompleted').textContent = `${completedCount}/${total}`;
+      document.getElementById('summaryCorrect').textContent = correctCount;
+      document.getElementById('summaryWrong').textContent = wrongCount;
+      document.getElementById('summaryAchieved').textContent = `${correctCount}/${total}`;
+
+      const iconEl = document.getElementById('summaryBadgeIcon');
+      const cardEl = document.getElementById('summaryMessageCard');
+
+      if (correctCount >= 15) {
+        iconEl.textContent = '🏆';
+        cardEl.className = 'mt-5 max-w-2xl mx-auto p-4 sm:p-5 rounded-2xl border-2 border-emerald-400 bg-emerald-50 text-emerald-950 text-sm sm:text-base font-semibold leading-relaxed';
+        cardEl.innerHTML = `Chúc mừng <strong>${studentName}</strong> đạt <strong>${correctCount}/${total}</strong> câu! Bạn nắm rất chắc kiến thức về biến và lệnh gán trong Python.`;
+      } else if (correctCount >= 10) {
+        iconEl.textContent = '👏';
+        cardEl.className = 'mt-5 max-w-2xl mx-auto p-4 sm:p-5 rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-950 text-sm sm:text-base font-semibold leading-relaxed';
+        cardEl.innerHTML = `Chúc mừng <strong>${studentName}</strong> hoàn thành với <strong>${correctCount}/${total}</strong> câu đúng! Bạn có thể bấm <strong>LÀM LẠI BÀI</strong> để rèn thêm cho đạt điểm cao hơn nhé.`;
+      } else {
+        iconEl.textContent = '💪';
+        cardEl.className = 'mt-5 max-w-2xl mx-auto p-4 sm:p-5 rounded-2xl border-2 border-orange-300 bg-orange-50 text-orange-950 text-sm sm:text-base font-semibold leading-relaxed';
+        cardEl.innerHTML = `Đừng nản lòng nhé <strong>${studentName}</strong>! Bạn đạt <strong>${correctCount}/${total}</strong> câu đúng. Hãy ôn lại quy tắc đặt tên biến, thứ tự phép toán và gán đồng thời rồi bấm <strong>LÀM LẠI BÀI</strong>.`;
+      }
+
+      submitToGoogleSheet({
+        startTime: startTimestamp,
+        studentName: studentName,
+        studentClass: studentClass,
+        attempt: attemptNumber,
+        correctCount: `${correctCount}/${total}`
+      });
+    }
+
+    async function submitToGoogleSheet(record) {
+      const endpoint = (GOOGLE_SHEET_WEB_APP_URL || '').trim();
+
+      if (!endpoint || !endpoint.startsWith('http')) {
+        return;
+      }
+
+      try {
+        await fetch(endpoint, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(record)
+        });
+      } catch (err) {
+        // Gửi ngầm không hiển thị thông báo trên màn hình tổng kết
+      }
+    }
+  </script>
+</body>
+</html>
